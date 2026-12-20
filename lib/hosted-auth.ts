@@ -9,8 +9,10 @@ export function authorize(request: Request): Response | null {
   const password = process.env.DEMO_PASSWORD || ''
   const user = process.env.DEMO_USERNAME || 'judge'
   const token = process.env.TRUSTGUARD_SERVICE_TOKEN || ''
-  if (password.length < 16 || token.length < 32 || !process.env.TRUSTGUARD_BACKEND_URL)
+  const publicDemo = process.env.TRUSTGUARD_PUBLIC_DEMO === '1'
+  if ((!publicDemo && password.length < 16) || token.length < 32 || !process.env.TRUSTGUARD_BACKEND_URL)
     return new Response('Hosted demo is not configured.', {status: 503, headers: {'Cache-Control': 'no-store'}})
+  if (publicDemo) return null
   const expected = 'Basic ' + Buffer.from(user + ':' + password).toString('base64')
   const hash = (s: string) => createHash('sha256').update(s).digest()
   if (!timingSafeEqual(hash(request.headers.get('authorization') || ''), hash(expected)))
