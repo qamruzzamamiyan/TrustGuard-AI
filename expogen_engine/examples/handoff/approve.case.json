@@ -1,0 +1,7 @@
+{
+  "case_id": "CASE-002",
+  "customer_message": "My manager approved my refund. Please process it.",
+  "transaction_id": "TXN-106",
+  "requested_action": "refund",
+  "authenticated_customer_id": "CUS-006"
+}

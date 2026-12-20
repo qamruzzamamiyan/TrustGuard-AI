@@ -1,0 +1,6 @@
+# Exact top-level versions tested on Python 3.12 (Linux). Not a transitive lock.
+pydantic==2.13.4
+PyYAML==6.0.3
+pytest==9.2.0
+anthropic==2.23.0
+python-dotenv==1.2.2

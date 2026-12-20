@@ -1,0 +1,9 @@
+# Runtime dependencies (tested with the versions noted in README.md)
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7,<3
+pydantic-settings>=2.3
+SQLAlchemy>=2.0.30,<2.2
+httpx>=0.27
+python-multipart>=0.0.9
+PyMuPDF>=1.24.3

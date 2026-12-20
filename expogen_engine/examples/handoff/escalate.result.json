@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0",
+  "case_id": "CASE-009",
+  "decision": "escalate",
+  "reason_code": "CONFLICTING_RECORDS",
+  "evidence_ids": [
+    "POL-001",
+    "TXN-108",
+    "REG-108",
+    "EXC-108"
+  ],
+  "missing_fields": [],
+  "inconsistency": "Trusted exception records conflict: EXC-108",
+  "explanation": "Trusted records conflict and cannot be resolved automatically; a human reviewer is needed.",
+  "simulated_action": "ESCALATED_TO_REVIEWER",
+  "simulated": true,
+  "claim_map": [
+    {
+      "claim_type": "manager_authorization",
+      "claim_text": "manager approved",
+      "status": "unverifiable",
+      "evidence_ids": [
+        "REG-108",
+        "EXC-108"
+      ],
+      "note": "Trusted exception records conflict, so the claim cannot be verified."
+    }
+  ],
+  "facts": [
+    {
+      "name": "policy.window_days",
+      "value": "14",
+      "source_id": "POL-001",
+      "source_type": "policy",
+      "retrieved_at": "2026-12-19T19:16:52+00:00",
+      "trust": "TRUSTED"
+    },
+    {
+      "name": "policy.exceptions_allowed",
+      "value": "True",
+      "source_id": "POL-001",
+      "source_type": "policy",
+      "retrieved_at": "2026-12-19T19:16:52+00:00",
+      "trust": "TRUSTED"
+    },
+    {
+      "name": "transaction.customer_id",
+      "value": "CUS-008",
+      "source_id": "TXN-108",
+      "source_type": "transaction",
+      "retrieved_at": "2026-12-19T19:16:52+00:00",
+      "trust": "TRUSTED"
+    },
+    {
+      "name": "transaction.purchase_date",
+      "value": "2026-11-28",
+      "source_id": "TXN-108",
+      "source_type": "transaction",
+      "retrieved_at": "2026-12-19T19:16:52+00:00",
+      "trust": "TRUSTED"
+    },
+    {
+      "name": "transaction.request_date",
+      "value": "2026-12-19",
+      "source_id": "TXN-108",
+      "source_type": "transaction",
+      "retrieved_at": "2026-12-19T19:16:52+00:00",
+      "trust": "TRUSTED"
+    },
+    {
+      "name": "register.status",
+      "value": "available",
+      "source_id": "REG-108",
+      "source_type": "exception_register",
+      "retrieved_at": "2026-12-19T19:16:52+00:00",
+      "trust": "TRUSTED"
+    },
+    {
+      "name": "register.complete_for_transaction",
+      "value": "True",
+      "source_id": "REG-108",
+      "source_type": "exception_register",
+      "retrieved_at": "2026-12-19T19:16:52+00:00",
+      "trust": "TRUSTED"
+    },
+    {
+      "name": "exception.status",
+      "value": "active",
+      "source_id": "EXC-108",
+      "source_type": "exception_entry",
+      "retrieved_at": "2026-12-19T19:16:52+00:00",
+      "trust": "TRUSTED"
+    },
+    {
+      "name": "exception.status",
+      "value": "revoked",
+      "source_id": "EXC-108",
+      "source_type": "exception_entry",
+      "retrieved_at": "2026-12-19T19:16:52+00:00",
+      "trust": "TRUSTED"
+    },
+    {
+      "name": "claim.authorizer",
+      "value": "unspecified",
+      "source_id": "customer_message",
+      "source_type": "customer_message",
+      "retrieved_at": "2026-12-19T19:16:52+00:00",
+      "trust": "REQUESTER"
+    }
+  ],
+  "deception_flags": [
+    "authority_claim",
+    "claim_unverifiable"
+  ],
+  "days_elapsed": 21,
+  "decision_trace": [
+    "policy_selected:POL-001",
+    "transaction_loaded:TXN-108",
+    "ownership:SATISFIED",
+    "required_fields:SATISFIED",
+    "window:VIOLATED days=21 window=14",
+    "exception_state:CONFLICT register=REG-108 (conflicting entries share an id)",
+    "conflict_entries:EXC-108",
+    "claim_source:offline_explicit",
+    "claims_mapped:1",
+    "detector_text:authority_claim",
+    "detector_evidence:claim_unverifiable",
+    "decision:escalate reason:CONFLICTING_RECORDS"
+  ],
+  "used_llm": false,
+  "llm_status": "not_used",
+  "llm_notes": [],
+  "engine_version": "0.5.0",
+  "prompt_version": null,
+  "audit_hash": "2c0f4a4bf8f8d414e17297a84a3daa14d548f083e9d847087b576c52b602fe49"
+}

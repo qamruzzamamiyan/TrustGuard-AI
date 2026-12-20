@@ -1,0 +1,22 @@
+{
+  "registers": [
+    {
+      "id": "REG-106",
+      "transaction_id": "TXN-106",
+      "status": "available",
+      "complete_for_transaction": true,
+      "entries": [
+        {
+          "id": "EXC-106",
+          "transaction_id": "TXN-106",
+          "customer_id": "CUS-006",
+          "status": "active",
+          "scope": "refund",
+          "extended_window_days": 28,
+          "expires_on": "2026-12-31",
+          "issued_by": "MGR-FICTIONAL-01"
+        }
+      ]
+    }
+  ]
+}

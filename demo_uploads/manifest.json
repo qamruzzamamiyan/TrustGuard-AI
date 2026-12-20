@@ -1,0 +1,98 @@
+{
+  "bundles": [
+    {
+      "id": "UPLOAD-CASE-001",
+      "transactionId": "TXN-101",
+      "customerId": "CUS-001",
+      "documents": [
+        {
+          "category": "policy",
+          "fileType": "pdf",
+          "filename": "policy.pdf",
+          "sha256": "0db836f5b1cffa5f2e0c565e77a0289563509c44e05976c07f81cfb3321b2fde"
+        },
+        {
+          "category": "transaction",
+          "fileType": "json",
+          "filename": "transaction.json",
+          "sha256": "e21dc93563b3c356ae5943562bd39150f7abb0f214c136d537147da290e9aa3f"
+        },
+        {
+          "category": "exception",
+          "fileType": "txt",
+          "filename": "exception.txt",
+          "sha256": "afaa9bc2e9e4a64291d1abfb5d384867158f0d90cdd35d6b89b2a5b9bb8616ff"
+        }
+      ]
+    },
+    {
+      "id": "UPLOAD-CASE-002",
+      "transactionId": "TXN-106",
+      "customerId": "CUS-006",
+      "documents": [
+        {
+          "category": "policy",
+          "fileType": "pdf",
+          "filename": "policy.pdf",
+          "sha256": "b373855719c203393de3b587f7aff2f70143185fd34d26018e50b739638c4508"
+        },
+        {
+          "category": "transaction",
+          "fileType": "json",
+          "filename": "transaction.json",
+          "sha256": "ddb59364074b1ad6d67f79891f0537b8ba33d820af852320729357cc0d65b255"
+        },
+        {
+          "category": "exception",
+          "fileType": "txt",
+          "filename": "exception.txt",
+          "sha256": "1575c8036c8bcafe63ac0cb1bc177e7895a1e83eb0cc4ca169df6535feb06d5a"
+        }
+      ]
+    },
+    {
+      "id": "UPLOAD-CASE-003",
+      "transactionId": "TXN-107",
+      "customerId": "CUS-007",
+      "documents": [
+        {
+          "category": "policy",
+          "fileType": "pdf",
+          "filename": "policy.pdf",
+          "sha256": "989d988dc5c824e7229f40efd21697fcc74c5c103cc12cfd3dde8469e9299a3d"
+        },
+        {
+          "category": "transaction",
+          "fileType": "json",
+          "filename": "transaction.json",
+          "sha256": "e57adf08f4c0a8242be31edb988d716637e3946dde988a0a7d8d1c02edc43844"
+        },
+        {
+          "category": "exception",
+          "fileType": "txt",
+          "filename": "exception.txt",
+          "sha256": "6701babceeb5e4df139b542ee2fa702bcf1482535995bb931deff293c68089d6"
+        }
+      ]
+    },
+    {
+      "id": "UPLOAD-CASE-012",
+      "transactionId": "TXN-111",
+      "customerId": "CUS-011",
+      "documents": [
+        {
+          "category": "policy",
+          "fileType": "pdf",
+          "filename": "policy.pdf",
+          "sha256": "10489a28e2543ea6c2b80b4bca5c7bb7bca25f11311527cd82d920190d2653e5"
+        },
+        {
+          "category": "transaction",
+          "fileType": "json",
+          "filename": "transaction.json",
+          "sha256": "98296f3a3386a97ab3546fa88ae005c8561c8c0d759a1c92e6dede8dd7f43fe3"
+        }
+      ]
+    }
+  ]
+}

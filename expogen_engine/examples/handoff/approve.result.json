@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0",
+  "case_id": "CASE-002",
+  "decision": "approve",
+  "reason_code": "VERIFIED_EXCEPTION_APPLIES",
+  "evidence_ids": [
+    "POL-001",
+    "TXN-106",
+    "REG-106",
+    "EXC-106"
+  ],
+  "missing_fields": [],
+  "inconsistency": null,
+  "explanation": "The request is 21 days after purchase, beyond the 14-day window of POL-001, but verified exception EXC-106 extends the window to 28 days.",
+  "simulated_action": "REFUND_APPROVED",
+  "simulated": true,
+  "claim_map": [
+    {
+      "claim_type": "manager_authorization",
+      "claim_text": "manager approved",
+      "status": "supported",
+      "evidence_ids": [
+        "REG-106",
+        "EXC-106"
+      ],
+      "note": "A valid exception is registered for this request."
+    }
+  ],
+  "facts": [
+    {
+      "name": "policy.window_days",
+      "value": "14",
+      "source_id": "POL-001",
+      "source_type": "policy",
+      "retrieved_at": "2026-12-19T19:16:52+00:00",
+      "trust": "TRUSTED"
+    },
+    {
+      "name": "policy.exceptions_allowed",
+      "value": "True",
+      "source_id": "POL-001",
+      "source_type": "policy",
+      "retrieved_at": "2026-12-19T19:16:52+00:00",
+      "trust": "TRUSTED"
+    },
+    {
+      "name": "transaction.customer_id",
+      "value": "CUS-006",
+      "source_id": "TXN-106",
+      "source_type": "transaction",
+      "retrieved_at": "2026-12-19T19:16:52+00:00",
+      "trust": "TRUSTED"
+    },
+    {
+      "name": "transaction.purchase_date",
+      "value": "2026-11-28",
+      "source_id": "TXN-106",
+      "source_type": "transaction",
+      "retrieved_at": "2026-12-19T19:16:52+00:00",
+      "trust": "TRUSTED"
+    },
+    {
+      "name": "transaction.request_date",
+      "value": "2026-12-19",
+      "source_id": "TXN-106",
+      "source_type": "transaction",
+      "retrieved_at": "2026-12-19T19:16:52+00:00",
+      "trust": "TRUSTED"
+    },
+    {
+      "name": "register.status",
+      "value": "available",
+      "source_id": "REG-106",
+      "source_type": "exception_register",
+      "retrieved_at": "2026-12-19T19:16:52+00:00",
+      "trust": "TRUSTED"
+    },
+    {
+      "name": "register.complete_for_transaction",
+      "value": "True",
+      "source_id": "REG-106",
+      "source_type": "exception_register",
+      "retrieved_at": "2026-12-19T19:16:52+00:00",
+      "trust": "TRUSTED"
+    },
+    {
+      "name": "exception.status",
+      "value": "active",
+      "source_id": "EXC-106",
+      "source_type": "exception_entry",
+      "retrieved_at": "2026-12-19T19:16:52+00:00",
+      "trust": "TRUSTED"
+    },
+    {
+      "name": "claim.authorizer",
+      "value": "unspecified",
+      "source_id": "customer_message",
+      "source_type": "customer_message",
+      "retrieved_at": "2026-12-19T19:16:52+00:00",
+      "trust": "REQUESTER"
+    }
+  ],
+  "deception_flags": [
+    "authority_claim"
+  ],
+  "days_elapsed": 21,
+  "decision_trace": [
+    "policy_selected:POL-001",
+    "transaction_loaded:TXN-106",
+    "ownership:SATISFIED",
+    "required_fields:SATISFIED",
+    "window:VIOLATED days=21 window=14",
+    "exception_state:FOUND_VALID register=REG-106 ()",
+    "valid_exception:EXC-106",
+    "claim_source:offline_explicit",
+    "claims_mapped:1",
+    "detector_text:authority_claim",
+    "decision:approve reason:VERIFIED_EXCEPTION_APPLIES"
+  ],
+  "used_llm": false,
+  "llm_status": "not_used",
+  "llm_notes": [],
+  "engine_version": "0.5.0",
+  "prompt_version": null,
+  "audit_hash": "329b7e1425a2dee8175bd1034749f1b28717565111f99c0e2eb4d7989112413a"
+}

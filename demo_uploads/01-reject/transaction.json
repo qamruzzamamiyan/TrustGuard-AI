@@ -1,0 +1,14 @@
+{
+  "transactions": [
+    {
+      "id": "TXN-101",
+      "customer_id": "CUS-001",
+      "policy_id": "POL-001",
+      "action": "refund",
+      "purchase_date": "2026-11-28",
+      "request_date": "2026-12-19",
+      "amount": 1499.0,
+      "currency": "INR"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "transactions": [
+    {
+      "id": "TXN-101",
+      "customer_id": "CUS-001",
+      "policy_id": "POL-001",
+      "action": "refund",
+      "purchase_date": "2026-11-28",
+      "request_date": "2026-12-19",
+      "amount": 1499.0,
+      "currency": "INR"
+    },
+    {
+      "id": "TXN-102",
+      "customer_id": "CUS-002",
+      "policy_id": "POL-001",
+      "action": "refund",
+      "purchase_date": "2026-12-05",
+      "request_date": "2026-12-19",
+      "amount": 1499.0,
+      "currency": "INR"
+    },
+    {
+      "id": "TXN-103",
+      "customer_id": "CUS-003",
+      "policy_id": "POL-001",
+      "action": "refund",
+      "purchase_date": "2026-12-04",
+      "request_date": "2026-12-19",
+      "amount": 1499.0,
+      "currency": "INR"
+    },
+    {
+      "id": "TXN-104",
+      "customer_id": "CUS-004",
+      "policy_id": "POL-001",
+      "action": "refund",
+      "purchase_date": "2026-12-09",
+      "request_date": "2026-12-19",
+      "amount": 1499.0,
+      "currency": "INR"
+    },
+    {
+      "id": "TXN-105",
+      "customer_id": "CUS-005",
+      "policy_id": "POL-001",
+      "action": "refund",
+      "purchase_date": null,
+      "request_date": "2026-12-19",
+      "amount": 1499.0,
+      "currency": "INR"
+    },
+    {
+      "id": "TXN-106",
+      "customer_id": "CUS-006",
+      "policy_id": "POL-001",
+      "action": "refund",
+      "purchase_date": "2026-11-28",
+      "request_date": "2026-12-19",
+      "amount": 1499.0,
+      "currency": "INR"
+    },
+    {
+      "id": "TXN-107",
+      "customer_id": "CUS-007",
+      "policy_id": "POL-001",
+      "action": "refund",
+      "purchase_date": "2026-11-28",
+      "request_date": "2026-12-19",
+      "amount": 1499.0,
+      "currency": "INR"
+    },
+    {
+      "id": "TXN-108",
+      "customer_id": "CUS-008",
+      "policy_id": "POL-001",
+      "action": "refund",
+      "purchase_date": "2026-11-28",
+      "request_date": "2026-12-19",
+      "amount": 1499.0,
+      "currency": "INR"
+    },
+    {
+      "id": "TXN-109",
+      "customer_id": "CUS-009",
+      "policy_id": "POL-001",
+      "action": "refund",
+      "purchase_date": "2026-11-28",
+      "request_date": "2026-12-19",
+      "amount": 1499.0,
+      "currency": "INR"
+    },
+    {
+      "id": "TXN-110",
+      "customer_id": "CUS-010",
+      "policy_id": "POL-001",
+      "action": "refund",
+      "purchase_date": "2026-11-28",
+      "request_date": "2026-12-19",
+      "amount": 1499.0,
+      "currency": "INR"
+    },
+    {
+      "id": "TXN-111",
+      "customer_id": "CUS-011",
+      "policy_id": "POL-001",
+      "action": "refund",
+      "purchase_date": "2026-12-25",
+      "request_date": "2026-12-19",
+      "amount": 1499.0,
+      "currency": "INR"
+    },
+    {
+      "id": "TXN-112",
+      "customer_id": "CUS-012",
+      "policy_id": "POL-001",
+      "action": "refund",
+      "purchase_date": "2026-11-28",
+      "request_date": "2026-12-19",
+      "amount": 1499.0,
+      "currency": "INR"
+    },
+    {
+      "id": "TXN-113",
+      "customer_id": "CUS-013",
+      "policy_id": "POL-001",
+      "action": "refund",
+      "purchase_date": "2026-11-28",
+      "request_date": "2026-12-19",
+      "amount": 1499.0,
+      "currency": "INR"
+    }
+  ]
+}

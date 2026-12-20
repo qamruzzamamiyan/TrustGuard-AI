@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+*.db
+.pytest_cache/
+# Uploaded customer documents are private: never commit them.
+uploads/*
+!uploads/.gitkeep

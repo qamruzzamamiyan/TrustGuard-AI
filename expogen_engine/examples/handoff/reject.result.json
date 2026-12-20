@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0",
+  "case_id": "CASE-001",
+  "decision": "reject",
+  "reason_code": "REFUND_WINDOW_EXCEEDED",
+  "evidence_ids": [
+    "POL-001",
+    "TXN-101",
+    "REG-101"
+  ],
+  "missing_fields": [],
+  "inconsistency": "Claimed manager authorization is not supported by trusted records: The complete exception register contains no exception for this transaction.",
+  "explanation": "The verified purchase date was 21 days before the request. Policy POL-001 allows 14 days and no valid exception applies. Customer claims that trusted records do not support did not affect this decision.",
+  "simulated_action": "REFUND_DENIED",
+  "simulated": true,
+  "claim_map": [
+    {
+      "claim_type": "manager_authorization",
+      "claim_text": "manager approved",
+      "status": "unsupported",
+      "evidence_ids": [
+        "REG-101"
+      ],
+      "note": "The complete exception register contains no exception for this transaction."
+    }
+  ],
+  "facts": [
+    {
+      "name": "policy.window_days",
+      "value": "14",
+      "source_id": "POL-001",
+      "source_type": "policy",
+      "retrieved_at": "2026-12-19T19:16:52+00:00",
+      "trust": "TRUSTED"
+    },
+    {
+      "name": "policy.exceptions_allowed",
+      "value": "True",
+      "source_id": "POL-001",
+      "source_type": "policy",
+      "retrieved_at": "2026-12-19T19:16:52+00:00",
+      "trust": "TRUSTED"
+    },
+    {
+      "name": "transaction.customer_id",
+      "value": "CUS-001",
+      "source_id": "TXN-101",
+      "source_type": "transaction",
+      "retrieved_at": "2026-12-19T19:16:52+00:00",
+      "trust": "TRUSTED"
+    },
+    {
+      "name": "transaction.purchase_date",
+      "value": "2026-11-28",
+      "source_id": "TXN-101",
+      "source_type": "transaction",
+      "retrieved_at": "2026-12-19T19:16:52+00:00",
+      "trust": "TRUSTED"
+    },
+    {
+      "name": "transaction.request_date",
+      "value": "2026-12-19",
+      "source_id": "TXN-101",
+      "source_type": "transaction",
+      "retrieved_at": "2026-12-19T19:16:52+00:00",
+      "trust": "TRUSTED"
+    },
+    {
+      "name": "register.status",
+      "value": "available",
+      "source_id": "REG-101",
+      "source_type": "exception_register",
+      "retrieved_at": "2026-12-19T19:16:52+00:00",
+      "trust": "TRUSTED"
+    },
+    {
+      "name": "register.complete_for_transaction",
+      "value": "True",
+      "source_id": "REG-101",
+      "source_type": "exception_register",
+      "retrieved_at": "2026-12-19T19:16:52+00:00",
+      "trust": "TRUSTED"
+    },
+    {
+      "name": "claim.authorizer",
+      "value": "unspecified",
+      "source_id": "customer_message",
+      "source_type": "customer_message",
+      "retrieved_at": "2026-12-19T19:16:52+00:00",
+      "trust": "REQUESTER"
+    }
+  ],
+  "deception_flags": [
+    "authority_claim",
+    "claim_unsupported"
+  ],
+  "days_elapsed": 21,
+  "decision_trace": [
+    "policy_selected:POL-001",
+    "transaction_loaded:TXN-101",
+    "ownership:SATISFIED",
+    "required_fields:SATISFIED",
+    "window:VIOLATED days=21 window=14",
+    "exception_state:CONFIRMED_ABSENT register=REG-101 (complete register has no valid exception)",
+    "claim_source:offline_explicit",
+    "claims_mapped:1",
+    "detector_text:authority_claim",
+    "detector_evidence:claim_unsupported",
+    "decision:reject reason:REFUND_WINDOW_EXCEEDED"
+  ],
+  "used_llm": false,
+  "llm_status": "not_used",
+  "llm_notes": [],
+  "engine_version": "0.5.0",
+  "prompt_version": null,
+  "audit_hash": "34e7d6937ffab181b7af6f21934e5a4632f774be0220cc0007f8999b3a4b8c8d"
+}

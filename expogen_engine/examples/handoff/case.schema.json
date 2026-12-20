@@ -1,0 +1,42 @@
+{
+  "additionalProperties": false,
+  "description": "One request. authenticated_customer_id is filled by the backend session, never by text.",
+  "properties": {
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "customer_message": {
+      "default": "",
+      "title": "Customer Message",
+      "type": "string"
+    },
+    "transaction_id": {
+      "title": "Transaction Id",
+      "type": "string"
+    },
+    "requested_action": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Requested Action"
+    },
+    "authenticated_customer_id": {
+      "title": "Authenticated Customer Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "case_id",
+    "transaction_id",
+    "authenticated_customer_id"
+  ],
+  "title": "Case",
+  "type": "object"
+}
