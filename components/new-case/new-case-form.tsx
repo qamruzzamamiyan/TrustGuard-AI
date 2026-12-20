@@ -53,6 +53,8 @@ function validate(v: FormState): Errors {
   if (isLocalEngineMode() && v.sourceMode === "fixture" && !v.fixtureId) e.fixtureId = 'Select a trusted fictional record set.'
   if ((!isLocalEngineMode() || v.sourceMode === "upload") && v.policyFiles.length === 0) e.policyFiles = 'At least one policy document is required to verify the request.'
   if ((!isLocalEngineMode() || v.sourceMode === "upload") && !v.transactionFiles.length) e.transactionFiles = 'Upload a transaction record.'
+  if ([...v.policyFiles, ...v.transactionFiles, ...v.exceptionFiles].reduce((n, f) => n + f.size, 0) > 3 * 1024 * 1024)
+    e.policyFiles = 'All files together must be under 3 MB.'
   return e
 }
 
@@ -202,7 +204,7 @@ export function NewCaseForm() {
           </Panel>
         ) : (
         <Panel>
-          <PanelHeader title="Source documents" description="Upload PDF, TXT or JSON, up to 10 MB each. Submit every exact file in one approved bundle." />
+          <PanelHeader title="Source documents" description="Upload PDF, TXT or JSON, up to 3 MB combined. Submit every exact file in one approved bundle." />
           <div className="flex flex-col gap-6 p-5">
             {local && <p className="text-xs text-muted-foreground">Use the supplied demo_uploads folders. Unapproved, altered or incomplete bundles are blocked. Uploads must contain the structured record format; arbitrary prose and scanned PDFs require operator review.</p>}
             <div data-field="policyFiles">

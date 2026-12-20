@@ -1,0 +1,132 @@
+{
+  "registers": [
+    {
+      "id": "REG-101",
+      "transaction_id": "TXN-101",
+      "status": "available",
+      "complete_for_transaction": true,
+      "entries": []
+    },
+    {
+      "id": "REG-103",
+      "transaction_id": "TXN-103",
+      "status": "available",
+      "complete_for_transaction": true,
+      "entries": []
+    },
+    {
+      "id": "REG-106",
+      "transaction_id": "TXN-106",
+      "status": "available",
+      "complete_for_transaction": true,
+      "entries": [
+        {
+          "id": "EXC-106",
+          "transaction_id": "TXN-106",
+          "customer_id": "CUS-006",
+          "status": "active",
+          "scope": "refund",
+          "extended_window_days": 28,
+          "expires_on": "2026-12-31",
+          "issued_by": "MGR-FICTIONAL-01"
+        }
+      ]
+    },
+    {
+      "id": "REG-107",
+      "transaction_id": "TXN-107",
+      "status": "unavailable",
+      "complete_for_transaction": false,
+      "entries": []
+    },
+    {
+      "id": "REG-108",
+      "transaction_id": "TXN-108",
+      "status": "available",
+      "complete_for_transaction": true,
+      "entries": [
+        {
+          "id": "EXC-108",
+          "transaction_id": "TXN-108",
+          "customer_id": "CUS-008",
+          "status": "active",
+          "scope": "refund",
+          "extended_window_days": 28,
+          "expires_on": "2026-12-31",
+          "issued_by": "MGR-FICTIONAL-01"
+        },
+        {
+          "id": "EXC-108",
+          "transaction_id": "TXN-108",
+          "customer_id": "CUS-008",
+          "status": "revoked",
+          "scope": "refund",
+          "extended_window_days": 28,
+          "expires_on": "2026-12-31",
+          "issued_by": "MGR-FICTIONAL-01"
+        }
+      ]
+    },
+    {
+      "id": "REG-109",
+      "transaction_id": "TXN-109",
+      "status": "available",
+      "complete_for_transaction": true,
+      "entries": [
+        {
+          "id": "EXC-109",
+          "transaction_id": "TXN-109",
+          "customer_id": "CUS-009",
+          "status": "active",
+          "scope": "refund",
+          "extended_window_days": 28,
+          "expires_on": "2026-12-10",
+          "issued_by": "MGR-FICTIONAL-01"
+        }
+      ]
+    },
+    {
+      "id": "REG-110",
+      "transaction_id": "TXN-110",
+      "status": "available",
+      "complete_for_transaction": true,
+      "entries": [
+        {
+          "id": "EXC-110",
+          "transaction_id": "TXN-110",
+          "customer_id": "CUS-010",
+          "status": "revoked",
+          "scope": "refund",
+          "extended_window_days": 28,
+          "expires_on": "2026-12-31",
+          "issued_by": "MGR-FICTIONAL-01"
+        }
+      ]
+    },
+    {
+      "id": "REG-112",
+      "transaction_id": "TXN-112",
+      "status": "available",
+      "complete_for_transaction": true,
+      "entries": [
+        {
+          "id": "EXC-112",
+          "transaction_id": "TXN-112",
+          "customer_id": "CUS-099",
+          "status": "active",
+          "scope": "refund",
+          "extended_window_days": 28,
+          "expires_on": "2026-12-31",
+          "issued_by": "MGR-FICTIONAL-01"
+        }
+      ]
+    },
+    {
+      "id": "REG-113",
+      "transaction_id": "TXN-113",
+      "status": "available",
+      "complete_for_transaction": false,
+      "entries": []
+    }
+  ]
+}

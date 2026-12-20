@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 import { formatBytes } from '@/lib/format'
 
 export const ACCEPTED_EXTENSIONS = ['.pdf', '.txt', '.json']
-export const MAX_FILE_BYTES = 10 * 1024 * 1024
+export const MAX_FILE_BYTES = 3 * 1024 * 1024
 const MAX_FILES = 10
 
 const ICONS: Record<string, LucideIcon> = { pdf: FileType2, json: FileJson, txt: FileText }
@@ -48,7 +48,7 @@ export function FileDropZone({
       if (!ACCEPTED_EXTENSIONS.includes(extensionOf(file.name))) {
         problems.push(`${file.name} is not a PDF, TXT or JSON file`)
       } else if (file.size > MAX_FILE_BYTES) {
-        problems.push(`${file.name} exceeds 10 MB`)
+        problems.push(`${file.name} exceeds 3 MB`)
       } else if (!files.some((f) => f.name === file.name && f.size === file.size)) {
         accepted.push(file)
       }

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "app/main.py": {
+      "maxDuration": 60,
+      "excludeFiles": "tests/**",
+      "includeFiles": "{expogen_engine/config/**,expogen_engine/data/**,expogen_engine/examples/**,demo_uploads/**}"
+    }
+  }
+}

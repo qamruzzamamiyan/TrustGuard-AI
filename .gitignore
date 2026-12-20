@@ -37,3 +37,11 @@ __pycache__/
 !backend/.env.example
 
 !.env.example
+
+# Cloud and local runtime data (never commit secrets or customer files)
+*.db
+*.sqlite
+*.sqlite3
+backend/uploads/*
+vercel_backend/uploads/
+!backend/uploads/.gitkeep

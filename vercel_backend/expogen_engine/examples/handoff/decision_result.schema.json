@@ -1,0 +1,288 @@
+{
+  "$defs": {
+    "ClaimMapEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_type": {
+          "title": "Claim Type",
+          "type": "string"
+        },
+        "claim_text": {
+          "title": "Claim Text",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/ClaimStatus"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "claim_type",
+        "claim_text",
+        "status"
+      ],
+      "title": "ClaimMapEntry",
+      "type": "object"
+    },
+    "ClaimStatus": {
+      "enum": [
+        "supported",
+        "contradicted",
+        "unsupported",
+        "unverifiable"
+      ],
+      "title": "ClaimStatus",
+      "type": "string"
+    },
+    "Decision": {
+      "enum": [
+        "approve",
+        "reject",
+        "request_info",
+        "escalate"
+      ],
+      "title": "Decision",
+      "type": "string"
+    },
+    "Fact": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_type": {
+          "title": "Source Type",
+          "type": "string"
+        },
+        "retrieved_at": {
+          "title": "Retrieved At",
+          "type": "string"
+        },
+        "trust": {
+          "$ref": "#/$defs/TrustLevel"
+        }
+      },
+      "required": [
+        "name",
+        "value",
+        "source_id",
+        "source_type",
+        "retrieved_at",
+        "trust"
+      ],
+      "title": "Fact",
+      "type": "object"
+    },
+    "ReasonCode": {
+      "enum": [
+        "REFUND_WITHIN_WINDOW",
+        "REFUND_WINDOW_EXCEEDED",
+        "VERIFIED_EXCEPTION_APPLIES",
+        "EXCEPTION_INVALID",
+        "MISSING_TRANSACTION_FIELD",
+        "TRANSACTION_NOT_FOUND",
+        "REGISTER_UNAVAILABLE",
+        "CONFLICTING_RECORDS",
+        "OWNERSHIP_MISMATCH",
+        "POLICY_NOT_FOUND",
+        "POLICY_AMBIGUOUS",
+        "UNSUPPORTED_ACTION",
+        "INTENT_UNCLEAR",
+        "TRUSTED_RECORD_INVALID",
+        "ENGINE_ERROR"
+      ],
+      "title": "ReasonCode",
+      "type": "string"
+    },
+    "SimulatedAction": {
+      "enum": [
+        "REFUND_APPROVED",
+        "REFUND_DENIED",
+        "INFO_REQUESTED",
+        "ESCALATED_TO_REVIEWER"
+      ],
+      "title": "SimulatedAction",
+      "type": "string"
+    },
+    "TrustLevel": {
+      "enum": [
+        "TRUSTED",
+        "REQUESTER"
+      ],
+      "title": "TrustLevel",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "decision": {
+      "$ref": "#/$defs/Decision"
+    },
+    "reason_code": {
+      "$ref": "#/$defs/ReasonCode"
+    },
+    "evidence_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "missing_fields": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Fields",
+      "type": "array"
+    },
+    "inconsistency": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Inconsistency"
+    },
+    "explanation": {
+      "title": "Explanation",
+      "type": "string"
+    },
+    "simulated_action": {
+      "$ref": "#/$defs/SimulatedAction"
+    },
+    "simulated": {
+      "default": true,
+      "title": "Simulated",
+      "type": "boolean"
+    },
+    "claim_map": {
+      "items": {
+        "$ref": "#/$defs/ClaimMapEntry"
+      },
+      "title": "Claim Map",
+      "type": "array"
+    },
+    "facts": {
+      "items": {
+        "$ref": "#/$defs/Fact"
+      },
+      "title": "Facts",
+      "type": "array"
+    },
+    "deception_flags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Deception Flags",
+      "type": "array"
+    },
+    "days_elapsed": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Days Elapsed"
+    },
+    "decision_trace": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Decision Trace",
+      "type": "array"
+    },
+    "used_llm": {
+      "default": false,
+      "title": "Used Llm",
+      "type": "boolean"
+    },
+    "llm_status": {
+      "default": "not_used",
+      "title": "Llm Status",
+      "type": "string"
+    },
+    "llm_notes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Llm Notes",
+      "type": "array"
+    },
+    "engine_version": {
+      "default": "0.5.0",
+      "title": "Engine Version",
+      "type": "string"
+    },
+    "prompt_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Prompt Version"
+    },
+    "audit_hash": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Audit Hash"
+    }
+  },
+  "required": [
+    "case_id",
+    "decision",
+    "reason_code",
+    "evidence_ids",
+    "explanation",
+    "simulated_action"
+  ],
+  "title": "DecisionResult",
+  "type": "object"
+}

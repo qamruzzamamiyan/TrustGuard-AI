@@ -1,0 +1,13 @@
+# Fictional policy configuration (trusted, committed by humans only).
+# Customer messages and LLM output can never modify this file.
+policies:
+  - id: POL-001
+    version: "1.0"
+    action: refund
+    priority: 10
+    window_days: 14            # allowed if days_elapsed <= window_days (inclusive)
+    time_zone: Asia/Kolkata    # documentation only while dates are date-only
+    exceptions_allowed: true
+    exception_policy:
+      register_required: true
+      scope: refund

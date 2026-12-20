@@ -1,0 +1,11 @@
+{
+  "registers": [
+    {
+      "id": "REG-101",
+      "transaction_id": "TXN-101",
+      "status": "available",
+      "complete_for_transaction": true,
+      "entries": []
+    }
+  ]
+}
